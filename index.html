@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>アカウント継続のお手続き</title>
+  <style>
+    :root { --brand:#2c6e49; --bg:#f4f6f8; --ink:#1f2933; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+           background:var(--bg); color:var(--ink); }
+    .wrap { max-width:480px; margin:0 auto; padding:24px 16px; }
+    .card { background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+    h1 { font-size:20px; margin:0 0 16px; }
+    label { display:block; font-size:13px; margin:14px 0 6px; font-weight:600; }
+    input,select { width:100%; padding:10px 12px; border:1px solid #cdd5df; border-radius:8px; font-size:15px; }
+    button { width:100%; margin-top:20px; padding:12px; border:0; border-radius:8px;
+             background:var(--brand); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+    .note { font-size:12px; color:#7b8794; margin-top:12px; }
+    /* 教育画面 */
+    #edu { display:none; }
+    #edu .badge { display:inline-block; background:#fde68a; color:#92400e; font-weight:700;
+                  padding:4px 10px; border-radius:999px; font-size:12px; margin-bottom:12px; }
+    #edu h1 { color:#b45309; }
+    #edu ul { padding-left:20px; line-height:1.7; font-size:14px; }
+    #edu .ok { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:12px; margin-top:16px; font-size:14px; }
+    code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 偽のアカウント継続フォーム。入力値は送信も保存もしない（見た目だけ） -->
+    <div class="card" id="form">
+      <h1>アカウント継続のお手続き</h1>
+      <p class="note" style="margin-top:0;">パスワードの有効期限が近づいています。下記を入力して継続してください。</p>
+      <label>メールアドレス</label>
+      <input type="email" autocomplete="off" />
+      <label>現在のパスワード</label>
+      <input type="password" autocomplete="off" />
+      <label>新しいパスワード</label>
+      <input type="password" autocomplete="off" />
+      <button id="submitBtn" type="button">更新する</button>
+      <p class="note">24時間以内に完了してください。期限を過ぎるとログインできなくなります。</p>
+    </div>
+
+    <!-- 教育画面 -->
+    <div class="card" id="edu">
+      <span class="badge">これは情報セキュリティ訓練でした</span>
+      <h1>このメールは「訓練用の偽メール」です</h1>
+      <p style="font-size:14px;">実際の攻撃なら、ここで入力したID・パスワードは攻撃者に盗まれていました。<br>
+      次のポイントで見抜けます：</p>
+      <ul>
+        <li><strong>リンク先が社内ポータル/SSOではなく見知らぬドメイン（<code>*.web.app</code>）</strong>← 最も分かりやすい手がかり</li>
+        <li>送信元が情シスの正規通知アドレスではない見慣れないアドレス</li>
+        <li>宛名が「ユーザー各位」で個人名がなく一斉送信調</li>
+        <li>「72時間後」「24時間以内」など過度に急がせる表現</li>
+        <li>不自然な日本語・全角スペースの混入</li>
+        <li><strong>正規のパスワード変更は社内ポータル/SSOから行うもの</strong>で、メールのリンクから直接行わせること自体が不審</li>
+      </ul>
+      <div class="ok">
+        おかしいと思ったら <code>#incident-report</code> に投稿してください。<br>
+        <strong>クリックしても評価には一切影響しません。</strong>気づいて報告することが一番大切です。
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // TrackingApi.gs のWebアプリ公開URLに差し替える
+    var TRACKING_API_URL = 'https://script.google.com/macros/s/AKfycbwfLsRP290ry2iGG-0hkX8QnrIgtNLI_Y4iJ6WFtBsNPxNFJd9R8QKXMXMaPMcy-A5Jaw/exec';
+
+    // URLパラメータから group_id だけ取得（個人特定情報は扱わない）
+    var gid = new URLSearchParams(location.search).get('gid') || '';
+
+    function track(eventType) {
+      try {
+        // no-cors のためレスポンスは読めなくてよい。送るのは gid と event_type のみ
+        fetch(TRACKING_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'gid=' + encodeURIComponent(gid) + '&event_type=' + encodeURIComponent(eventType)
+        });
+      } catch (e) { /* 失敗しても訓練継続 */ }
+    }
+
+    // ページ表示 = クリック到達
+    track('click');
+
+    document.getElementById('submitBtn').addEventListener('click', function () {
+      // フォーム入力値は読まない・送らない。form_submit イベントだけ送る
+      track('form_submit');
+      document.getElementById('form').style.display = 'none';
+      document.getElementById('edu').style.display = 'block';
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
