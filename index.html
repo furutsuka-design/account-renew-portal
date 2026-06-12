@@ -74,13 +74,13 @@
 
     function track(eventType) {
       try {
-        // no-cors のためレスポンスは読めなくてよい。送るのは gid と event_type のみ
-        fetch(TRACKING_API_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: 'gid=' + encodeURIComponent(gid) + '&event_type=' + encodeURIComponent(eventType)
-        });
+        // GETの画像ビーコンで送信（Apps Script匿名WebアプリはdoGetが確実・CORS回避）。
+        // 送るのは gid と event_type のみ。レスポンスは読まない（fire-and-forget）。
+        var img = new Image();
+        img.src = TRACKING_API_URL +
+          '?gid=' + encodeURIComponent(gid) +
+          '&event_type=' + encodeURIComponent(eventType) +
+          '&_t=' + Date.now(); // キャッシュ回避
       } catch (e) { /* 失敗しても訓練継続 */ }
     }
 
