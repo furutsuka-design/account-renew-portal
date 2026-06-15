@@ -6,10 +6,19 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>アカウント継続のお手続き</title>
   <style>
-    :root { --brand:#2c6e49; --bg:#f4f6f8; --ink:#1f2933; }
+    /* Magic Moment ブランドカラー */
+    :root {
+      --mm-navy:#004160;        /* 基本テキスト・ヘッダー */
+      --mm-navy-deep:#1c5b6d;   /* 深い青緑 */
+      --mm-turquoise:#3a8fb7;   /* 強調・アクセント */
+      --mm-gray:#7b7b7f;        /* 備考 */
+      --mm-beige:#f0f4f7;       /* 背景 */
+      --mm-red:#bf6766;         /* 警告アクセント（小面積のみ） */
+      --brand:#2c6e49;          /* おとりフォーム用の汎用色 */
+    }
     * { box-sizing: border-box; }
     body { margin:0; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-           background:var(--bg); color:var(--ink); }
+           background:var(--mm-beige); color:#1f2933; }
     .wrap { max-width:480px; margin:0 auto; padding:24px 16px; }
     .card { background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
     h1 { font-size:20px; margin:0 0 16px; }
@@ -18,14 +27,32 @@
     button { width:100%; margin-top:20px; padding:12px; border:0; border-radius:8px;
              background:var(--brand); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
     .note { font-size:12px; color:#7b8794; margin-top:12px; }
-    /* 教育画面 */
-    #edu { display:none; }
-    #edu .badge { display:inline-block; background:#fde68a; color:#92400e; font-weight:700;
-                  padding:4px 10px; border-radius:999px; font-size:12px; margin-bottom:12px; }
-    #edu h1 { color:#b45309; }
-    #edu ul { padding-left:20px; line-height:1.7; font-size:14px; }
-    #edu .ok { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:12px; margin-top:16px; font-size:14px; }
-    code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:13px; }
+
+    /* ===== 教育画面（Magic Moment 社内ページ調） ===== */
+    #edu { display:none; padding:0; overflow:hidden; }
+    #edu .brandbar { background:var(--mm-navy); color:#fff; padding:16px 24px;
+                     display:flex; align-items:center; gap:10px; }
+    #edu .brandbar .logo { width:22px; height:22px; border-radius:6px;
+                     background:var(--mm-turquoise); display:inline-block; flex:0 0 auto; }
+    #edu .brandbar .title { font-size:13px; font-weight:700; letter-spacing:.04em; }
+    #edu .brandbar .title small { display:block; font-weight:400; opacity:.75; letter-spacing:0; }
+    #edu .body { padding:24px; }
+    #edu .badge { display:inline-block; background:var(--mm-red); color:#fff; font-weight:700;
+                  padding:5px 12px; border-radius:999px; font-size:12px; margin-bottom:14px; }
+    #edu h1 { color:var(--mm-navy); font-size:21px; line-height:1.4; }
+    #edu .lead { font-size:14px; color:#33424d; }
+    #edu ul { list-style:none; padding:0; margin:18px 0 0; }
+    #edu ul li { position:relative; padding:10px 0 10px 30px; line-height:1.65; font-size:14px;
+                 border-top:1px solid var(--mm-beige); }
+    #edu ul li:first-child { border-top:0; }
+    #edu ul li::before { content:""; position:absolute; left:6px; top:16px; width:9px; height:9px;
+                 border-radius:2px; background:var(--mm-turquoise); }
+    #edu ul li strong { color:var(--mm-navy); }
+    #edu .ok { background:var(--mm-beige); border-left:4px solid var(--mm-turquoise);
+               border-radius:6px; padding:16px; margin-top:20px; font-size:14px; line-height:1.7; }
+    #edu .ok strong { color:var(--mm-navy-deep); }
+    #edu .sign { margin:18px 0 0; font-size:12px; color:var(--mm-gray); text-align:right; }
+    code { background:#e9eff4; color:var(--mm-navy-deep); padding:1px 5px; border-radius:4px; font-size:13px; }
   </style>
 </head>
 <body>
@@ -46,21 +73,27 @@
 
     <!-- 教育画面 -->
     <div class="card" id="edu">
-      <span class="badge">これは情報セキュリティ訓練でした</span>
-      <h1>このメールは「訓練用の偽メール」です</h1>
-      <p style="font-size:14px;">実際の攻撃なら、ここで入力したID・パスワードは攻撃者に盗まれていました。<br>
-      次のポイントで見抜けます：</p>
-      <ul>
-        <li><strong>リンク先が社内ポータル/SSOではなく見知らぬ外部ドメイン（<code>*.github.io</code> などの無料ホスティング）</strong>← 最も分かりやすい手がかり</li>
-        <li><strong>ボタンやリンクの「文字」と、マウスを乗せた（スマホは長押し）ときに出る「実際の飛び先URL」が違う</strong>← 押す前に必ず実URLを確認する習慣を</li>
-        <li>宛名が「ユーザー各位」で個人名がなく一斉送信調</li>
-        <li>「72時間後」「24時間以内」など過度に急がせる表現</li>
-        <li>不自然な日本語・全角スペースの混入</li>
-        <li><strong>正規のパスワード変更は社内ポータル/SSOから行うもの</strong>で、メールのリンクから直接行わせること自体が不審</li>
-      </ul>
-      <div class="ok">
-        おかしいと思ったら <strong>Corporate Success の古塚（@furutsuka）まで DM</strong> でご報告ください。<br>
-        <strong>クリックしても評価には一切影響しません。</strong>気づいて報告することが一番大切です。
+      <div class="brandbar">
+        <span class="logo"></span>
+        <span class="title">Magic Moment<small>情報セキュリティ訓練</small></span>
+      </div>
+      <div class="body">
+        <span class="badge">これは情報セキュリティ訓練でした</span>
+        <h1>このメールは「訓練用の偽メール」です</h1>
+        <p class="lead">実際の攻撃なら、ここで入力したID・パスワードは攻撃者に盗まれていました。次のポイントで見抜けます。</p>
+        <ul>
+          <li><strong>リンク先が社内ポータル/SSOではなく見知らぬ外部ドメイン（<code>*.github.io</code> などの無料ホスティング）</strong>← 最も分かりやすい手がかり</li>
+          <li><strong>ボタンやリンクの「文字」と、マウスを乗せた（スマホは長押し）ときに出る「実際の飛び先URL」が違う</strong>← 押す前に必ず実URLを確認する習慣を</li>
+          <li>宛名が「ユーザー各位」で個人名がなく一斉送信調</li>
+          <li>「72時間後」「24時間以内」など過度に急がせる表現</li>
+          <li>不自然な日本語・全角スペースの混入</li>
+          <li><strong>正規のパスワード変更は社内ポータル/SSOから行うもの</strong>で、メールのリンクから直接行わせること自体が不審</li>
+        </ul>
+        <div class="ok">
+          おかしいと思ったら <strong>Corporate Success の古塚（@furutsuka）まで DM</strong> でご報告ください。<br>
+          <strong>クリックしても評価には一切影響しません。</strong>気づいて報告することが一番大切です。
+        </div>
+        <p class="sign">Magic Moment 情報セキュリティ訓練 ／ Corporate Success</p>
       </div>
     </div>
   </div>
